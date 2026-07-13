@@ -9,23 +9,22 @@ router.get("/", async (req, res) => {
   if (allQueries.email) {
     // if there is an email we find the user and send it.
     const user = await User.findOne({
-      where: { email: req.query.email },
+      where: { email: allQueries.email },
       attributes: { exclude: ["password"] },
     });
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
     res.json(user).send();
-  } else {
-    // else we find all user and send them.
-    const allUsers = await User.findAll({
-      attributes: { exclude: ["password"] },
-    });
-    if (!allUsers) {
-      return res.status(404).json({ error: "Users not found" });
-    }
-    res.json(allUsers).send();
   }
+  // else we find all user and send them.
+  const allUsers = await User.findAll({
+    attributes: { exclude: ["password"] },
+  });
+  if (!allUsers) {
+    return res.status(404).json({ error: "Users not found" });
+  }
+  res.json(allUsers).send();
 });
 
 // router.get("/", async(req, res) => {
