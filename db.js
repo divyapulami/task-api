@@ -1,5 +1,5 @@
 const { Sequelize } = require("sequelize");
-const dbConnection = new Sequelize("postgres://localhost:5432/task_api", {
+const dbConnection = new Sequelize(process.env.DATABASE_URL, {
 //   logging: false,
 ssl: true
 });

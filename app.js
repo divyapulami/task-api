@@ -1,8 +1,11 @@
 const express = require("express");
 const app = express();
+require('dotenv').config()
 const { dbConnection } = require("./model")
 const taskRouter = require("./routes/tasks")
 const userRouter = require("./routes/user")
+const cors = require('cors')
+
 
 function logger(req, res, next) {
     console.log(`${req.method} ${req.url}`);
@@ -13,8 +16,9 @@ app.use(express.json())
 app.use(logger)
 app.use('/api/tasks', taskRouter); 
 app.use('/api/users', userRouter);
+app.use(cors())
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.LOCALPORT || 3000;
 
 app.get('/', (req, res) => {
     res.redirect("/api/tasks");
